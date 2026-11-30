@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - Arsenal Direct</title>
+  <link rel="icon" href="images/arsenal-cannon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Michroma&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div id="header-top">
+      <div id="header-top-headline">
+        <p class="header-top-text">AUTUMN WINTER ESSENTIALS - SHOP NOW</p>
+      </div>
+      <div id="currency">
+        <p class="header-top-text">GB (£)</p>
+      </div>
+    </div>
+    <div id="header-bottom-product">
+      <img src="images/arsenal-cannon.svg" id="arsenal-cannon">
+      <nav>
+        <a href="#" class="nav-link" style="text-align: center;">NEW<br>IN</a>
+        <a href="#" class="nav-link">KIT</a>
+        <a href="#" class="nav-link">ADIDAS</a>
+        <a href="#" class="nav-link">CL0THING</a>
+        <a href="#" class="nav-link">ACCESSORIES</a>
+        <a href="#" class="nav-link">CHAMPIONS</a>
+        <a href="#" class="nav-link">GIFTS</a>
+        <a href="#" class="nav-link" style="text-align: center;">STADIUM<br>TOURS</a>
+        <img class="nav-icons" src="images/user.svg">
+        <img class="nav-icons" src="images/search.svg">
+        <img class="nav-icons" src="images/heart.svg">
+        <a href="cart.html" id="cart-link" aria-label="Cart">
+          <img class="nav-icons" src="images/cart.svg" alt="Cart">
+          <span id="cart-count">0</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <div id="header-bottom-bottom">
+      <p id="header-bb-nav">HOME / CART</p>
+    </div>
+    <br>
+    <br>
+  </header>
+
+  <main>
+    <section id="cart-page">
+      <h1 id="cart-heading">YOUR CART</h1>
+
+      <div id="order-success" role="status" hidden></div>
+
+      <div id="cart-layout">
+        <div id="cart-left">
+          <div id="cart-items"></div>
+          <p id="cart-empty" hidden>Your cart is empty. <a href="index.html">Continue shopping</a></p>
+        </div>
+
+        <aside id="cart-right">
+          <div id="cart-summary">
+            <p>Items: <span id="summary-count">0</span></p>
+            <p id="summary-total">Total: <span id="cart-total">£0.00</span></p>
+          </div>
+
+          <form id="checkout-form" novalidate>
+            <h2>Checkout</h2>
+
+            <label for="name">Full name</label>
+            <input type="text" id="name" placeholder="Ahmed Khan">
+            <span class="error" id="name-error"></span>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="name@example.com">
+            <span class="error" id="email-error"></span>
+
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="03001234567">
+            <span class="error" id="phone-error"></span>
+
+            <label for="address">Address</label>
+            <textarea id="address" rows="3" placeholder="House, street, city"></textarea>
+            <span class="error" id="address-error"></span>
+
+            <button type="submit" id="place-order">PLACE ORDER</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="footer-image">
+      <img id="footer-logo" src="images/logo.png">
+    </div>
+
+    <div id="footer-top-categories">
+      <p class="footer-text"><b>Top Categories</b></p>
+      <br>
+      <p class="footer-text">KIT</p>
+      <p class="footer-text">BEST SELLERS</p>
+      <p class="footer-text">CLOTHING</p>
+      <p class="footer-text">ADIDAS</p>
+      <p class="footer-text">RETRO</p>
+      <p class="footer-text">ACCESSORIES</p>
+      <p class="footer-text">GIFTS</p>
+      <p class="footer-text">AWFC COLLECTION</p>
+      <p class="footer-text">SHOP BY PLAYER</p>
+      <p class="footer-text">OUTLET</p>
+    </div>
+
+    <div id="footer-help-centre">
+      <p class="footer-text"><b>Help Centre</b></p>
+      <br>
+      <p class="footer-text">DELIVERY</p>
+      <p class="footer-text">RETURNS AND REFUNDS</p>
+      <p class="footer-text">FAQS</p>
+      <p class="footer-text">CONTACT US</p>
+      <p class="footer-text">OUR STORES</p>
+      <p class="footer-text">SIZE GUIDES</p>
+      <p class="footer-text">STUDENT DISCOUNT</p>
+      <p class="footer-text">GIFT CARD BALANCE</p>
+      <p class="footer-text">REVIEWS</p>
+    </div>
+
+    <div id="footer-stadium-tours">
+      <p class="footer-text"><b>Stadium Tours</b></p>
+      <br>
+      <p class="footer-text">ALL TOURS</p>
+      <p class="footer-text">MATCHDAY TOUR</p>
+      <p class="footer-text">VIP LEGEND EXPERIENCE</p>
+      <p class="footer-text">LEGEND TOUR</p>
+      <p class="footer-text">HISTORY WALKING TOUR</p>
+      <p class="footer-text">MUSEUM</p>
+      <p class="footer-text">OPENING HOURS</p>
+      <p class="footer-text">TROPHY INFORMATION</p>
+      <p class="footer-text">PLAN YOUR VISIT</p>
+    </div>
+
+    <div id="payment-methods">
+      <p class="footer-text"><b>Payment Methods</b></p>
+      <img class="payment-img" src="images/zilch.webp">
+      <img class="payment-img" src="images/apple.webp">
+      <img class="payment-img" src="images/gpay.webp">
+      <img class="payment-img" src="images/amazon.webp">
+      <img class="payment-img" src="images/mastercard.webp">
+    </div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script src="cart-page.js"></script>
+  <script src="checkout.js"></script>
+</body>
+
+</html>
