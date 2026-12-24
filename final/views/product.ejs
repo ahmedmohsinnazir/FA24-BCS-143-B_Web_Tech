@@ -3,12 +3,12 @@
   <main>
     <section id="product-details">
       <div id="pd-image1">
-        <img id="pd-img1" alt="">
+        <img id="pd-img1" src="<%= product.detailImage || product.image %>" alt="<%= product.name %>">
       </div>
       <div id="pd-details">
         <p id="popular-heading">POPULAR</p>
-        <p id="pd-title">Loading...</p>
-        <p id="pd-price"></p>
+        <p id="pd-title"><%= product.name %></p>
+        <p id="pd-price">£<%= product.price.toFixed(2) %></p>
         <div id="pd-rating">
           <img alt="" class="star-rating" src="/images/star.svg">
           <img alt="" class="star-rating" src="/images/star.svg">
@@ -17,7 +17,10 @@
           <img alt="" class="star-rating" src="/images/star.svg">
           <p class="reviews">0 Reviews</p>
         </div>
-        <p id="pd-description"></p>
+        <p id="pd-description"><%= product.description %>
+          <span class="pd-meta">Category: <%= product.category %></span>
+          <span class="pd-meta <%= product.stock > 0 ? 'in-stock' : 'out-of-stock' %>"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></span>
+        </p>
         <div id="sizing">
           <p id="size-title">SELECT SIZE</p>
           <div id="size-chart">
@@ -54,7 +57,7 @@
           <label for="quantity">Qty</label>
           <input type="number" id="quantity" value="1" min="1" max="10">
           <button id="wishlist">ADD TO WISHLIST</button>
-          <button id="select-size">ADD TO CART</button>
+          <button id="select-size" data-id="<%= product.id %>" data-name="<%= product.name %>" data-price="<%= product.price %>" data-image="<%= product.image %>" <%= product.stock > 0 && product.id ? '' : 'disabled' %>>ADD TO CART</button>
 
         </div>
         <img alt="" id="ad" src="/images/zilch-ad.jpeg">
@@ -81,7 +84,14 @@
     </div>
 
     <section id="supporters-also-viewed">
-      <!-- cards are created by products.js -->
+      <% others.forEach(other => { %>
+      <div class="product-product-card">
+        <a href="/products/<%= other._id %>"><img src="<%= other.image %>" class="product-product-img" alt="<%= other.name %>"></a>
+                <button class="add-eqt<%= other.stock > 0 && other.id ? '' : ' sold-out' %>" data-id="<%= other.id %>" data-name="<%= other.name %>" data-price="<%= other.price %>" data-image="<%= other.image %>" aria-label="Add <%= other.name %> to cart">+</button>
+        <p class="product-title"><a href="/products/<%= other._id %>" class="eqt-link"><%= other.name %></a></p>
+        <p class="product-price">£<%= other.price.toFixed(2) %></p>
+      </div>
+      <% }) %>
     </section>
 
     <section id = "reviews-qs">

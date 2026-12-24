@@ -1651,3 +1651,33 @@ html { overflow-x: clip; }
 @media (min-width: 768px) and (max-width: 1099px) {
   #shop-now { transform: translate(53px, -115px); }
 }
+
+/* Lab final: stock details, empty list and error pages */
+.pd-meta { display: block; margin-top: 6px; }
+.in-stock { color: #1a7f37; font-weight: 700; }
+.out-of-stock { color: #c8102e; font-weight: 700; }
+#select-size:disabled { opacity: 0.5; cursor: not-allowed; }
+.empty-message { font-family: "Red Hat Display", sans-serif; text-align: center; padding: 40px 16px; }
+.error-page { font-family: "Red Hat Display", sans-serif; text-align: center; padding: 40px 16px 80px; }
+.error-page h1 { font-family: "Michroma", sans-serif; font-size: 24px; }
+.error-page a { display: inline-block; margin-top: 16px; padding: 12px 24px; background: #db0007; color: #fff; text-decoration: none; font-weight: 700; }
+
+/* Lab final: search, pagination, stock labels and admin pages */
+
+/* UI fixes */
+.add-eqt.sold-out { visibility: hidden; }
+
+/* The older rules used .reviews-qs and .reviews-button, but the HTML uses ids */
+#reviews-qs { display: flex; margin: 0 50px; max-width: 900px; }
+#reviews-button, #qs-button { flex: 1; border: 0; padding: 12px; text-align: left; font: 500 14px "Red Hat Display", sans-serif; }
+#reviews-button { background: #000; color: #fff; }
+
+#pd-final-buttons { align-items: center; }
+#pd-final-buttons label, #pd-final-buttons input { font-family: "Red Hat Display", sans-serif; font-size: 14px; }
+#quantity { height: 44px; border: 1px solid #ccc; border-radius: 4px; }
+
+
+@media (max-width: 767px) {
+  #reviews-qs { margin: 0 16px; }
+  #reviews-button, #qs-button { text-align: center; }
+}

@@ -27,13 +27,28 @@
     <br>
     <br>
 
-<section id="EQT" class="cards-wrap">
+<% if (products.length === 0) { %>
+    <section id="EQT" class="cards-wrap">
+      <p class="empty-message">No products available</p>
+    </section>
+    <% } else { %>
+    <section id="EQT" class="cards-wrap">
       <div id="product-grid" class="row g-3 flex-nowrap overflow-x-auto">
-        <p>Loading products...</p>
+        <% products.forEach(product => { %>
+        <div class="col-5 col-md-3">
+          <div class="EQT-card">
+            <a href="/products/<%= product._id %>"><img src="<%= product.image %>" class="eqt-img" alt="<%= product.name %>"></a>
+                        <button class="add-eqt<%= product.stock > 0 && product.id ? '' : ' sold-out' %>" data-id="<%= product.id %>" data-name="<%= product.name %>" data-price="<%= product.price %>" data-image="<%= product.image %>" aria-label="Add <%= product.name %> to cart">+</button>
+            <p class="eqt-title"><a href="/products/<%= product._id %>" class="eqt-link"><%= product.name %></a></p>
+            <p class="eqt-price">£<%= product.price.toFixed(2) %></p>
+          </div>
+        </div>
+        <% }) %>
       </div>
       <button id="slide-prev" class="slide-btn" aria-label="Previous products">&#8249;</button>
       <button id="slide-next" class="slide-btn" aria-label="Next products">&#8250;</button>
     </section>
+    <% } %>
 
     <div id="view-eqt-row">
       <button id="view-eqt-button-mobile">VIEW ALL EQT</button>

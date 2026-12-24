@@ -1,3 +1,8 @@
+// Product text comes from the database, so escape it before using innerHTML
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+}
+
 const itemsBox = document.getElementById("cart-items");
 const emptyMessage = document.getElementById("cart-empty");
 const summaryBox = document.getElementById("cart-summary");
@@ -12,9 +17,9 @@ function renderCart() {
 
   itemsBox.innerHTML = cart.map(item => `
     <div class="cart-item">
-      <img class="cart-img" src="${item.image}" alt="${item.name}">
+      <img class="cart-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">
       <div class="cart-info">
-        <p class="cart-name">${item.name}</p>
+        <p class="cart-name">${escapeHtml(item.name)}</p>
         <p class="cart-meta">${item.size ? "Size: " + item.size + " · " : ""}${formatPrice(item.price)} each</p>
         <div class="qty-controls">
           <button type="button" data-action="minus" data-id="${item.id}" data-size="${item.size}" aria-label="Decrease quantity">&minus;</button>
