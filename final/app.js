@@ -1,16 +1,41 @@
 require('dotenv').config();
 const express = require('express');
 const path = require('path');
+const mongoose = require('mongoose');
+const session = require('express-session');
+const MongoStore = require('connect-mongo');
+const flash = require('connect-flash');
 const connectDB = require('./db');
 const pages = require('./routes/pages');
 
+if (!process.env.SESSION_SECRET) {
+  console.error('SESSION_SECRET is not set. Run: npm run admin-setup (see README.md)');
+  process.exit(1);
+}
+
 const app = express();
+const dbReady = connectDB();
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Sessions exist only under /admin, so customer pages and the JWT API are unaffected.
+// Order matters: form parser, session, flash (needs the session), then the routes.
+app.use('/admin',
+  express.urlencoded({ extended: false }),
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({ clientPromise: dbReady.then(() => mongoose.connection.getClient()) }),
+    cookie: { httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 1000 }
+  }),
+  flash(),
+  require('./routes/admin')
+);
 
 // Pages
 app.use('/', pages);
@@ -46,7 +71,7 @@ app.use((err, req, res, next) => {
 
 const port = process.env.PORT || 3000;
 
-connectDB().then(() => {
+dbReady.then(() => {
   app.listen(port, () => {
     console.log('Server running on http://localhost:' + port);
   });

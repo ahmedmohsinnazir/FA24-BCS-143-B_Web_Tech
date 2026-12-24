@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+
+  <main>
+    <section class="admin">
+      <h1>ADMIN LOGIN</h1>
+      <%- include('../partials/messages') %>
+      <form class="admin-form" method="post" action="/admin/login">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+        <button type="submit">LOG IN</button>
+      </form>
+    </section>
+  </main>
+
+<%- include('../partials/footer') %>

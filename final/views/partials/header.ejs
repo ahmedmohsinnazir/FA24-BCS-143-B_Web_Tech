@@ -61,6 +61,9 @@
     <% if (page !== 'home') { %>
     <div id="header-bottom-bottom">
       <p id="header-bb-nav"><%= breadcrumb %></p>
+      <% if (locals.showLogout) { %>
+      <form class="logout-form" method="post" action="/admin/logout"><button type="submit">Logout</button></form>
+      <% } %>
     </div>
     <br>
     <br>
