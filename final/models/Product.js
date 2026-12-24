@@ -1,14 +1,17 @@
 const mongoose = require('mongoose');
 
+const CATEGORIES = ['Mens Shirts', 'Mens T-Shirts', 'Mens Sweatshirts', 'Mens Tops'];
+
 const productSchema = new mongoose.Schema({
-  // Numeric id, so the frontend links (product.html?id=1) keep working
-  id: { type: Number, required: true, unique: true },
-  name: { type: String, required: true },
-  price: { type: Number, required: true },
-  category: String,
+  name: { type: String, required: true, trim: true },
+  price: { type: Number, required: true, min: 0 },
+  category: { type: String, required: true, enum: CATEGORIES },
   image: String,
-  detailImage: String,
-  description: String
-});
+  description: String,
+  stock: { type: Number, min: 0, default: 10 },
+  // Extra fields from Assignment 4: the cart and orders use the numeric id
+  id: { type: Number, unique: true, sparse: true },
+  detailImage: String
+}, { timestamps: true });
 
 module.exports = mongoose.model('Product', productSchema);

@@ -29,13 +29,8 @@ app.use((err, req, res, next) => {
 
 const port = process.env.PORT || 3000;
 
-connectDB()
-  .then(() => {
-    app.listen(port, () => {
-      console.log('Server running on http://localhost:' + port);
-    });
-  })
-  .catch((err) => {
-    console.error('Could not connect to MongoDB: ' + err.message);
-    process.exit(1);
+connectDB().then(() => {
+  app.listen(port, () => {
+    console.log('Server running on http://localhost:' + port);
   });
+});
