@@ -80,7 +80,7 @@ express, ejs, mongoose, dotenv, express-session, connect-flash, connect-mongo, b
 
 ## Files
 
-**Created:** lib/shop.js, routes/admin.js, middleware/requireAdmin.js, models/Counter.js, views/admin/login.ejs, views/admin/products.ejs, views/admin/form.ejs, views/partials/messages.ejs, tools/admin-setup.js, test/unit.js, test/smoke.js, app.js, seed.js, routes/pages.js, views/index.ejs, views/product.ejs, views/404.ejs, views/500.ejs, views/partials/header.ejs, views/partials/footer.ejs, README.md, CLAUDE_HANDOFF.md
+**Created:** lib/shop.js, routes/admin.js, middleware/requireAdmin.js, models/Counter.js, views/admin/login.ejs, views/admin/products.ejs, views/admin/form.ejs, views/partials/messages.ejs, tools/admin-setup.js, test/unit.js, test/smoke.js, app.js, seed.js, routes/pages.js, views/index.ejs, views/product.ejs, views/404.ejs, views/500.ejs, views/partials/header.ejs, views/partials/footer.ejs, README.md
 
 **Modified:** db.js, models/Product.js, package.json, .env.example, .gitignore, public/style.css, public/products.js, public/cart.js, public/cart-page.js, public/cart.html, public/login.html, public/register.html, public/auth.js, public/checkout.js
 
