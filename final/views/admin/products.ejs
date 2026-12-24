@@ -4,7 +4,28 @@
     <section class="admin">
       <h1>MANAGE PRODUCTS</h1>
       <%- include('../partials/messages') %>
-      <p>You are logged in as admin.</p>
+      <a class="admin-button" href="/admin/products/new">ADD PRODUCT</a>
+      <div class="admin-table">
+        <table>
+          <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+          <% products.forEach(product => { %>
+          <tr>
+            <td><%= product.id %></td>
+            <td><a href="/products/<%= product._id %>"><%= product.name %></a></td>
+            <td><%= product.category %></td>
+            <td>£<%= product.price.toFixed(2) %></td>
+            <td><%= product.stock %></td>
+            <td class="admin-actions">
+              <a href="/admin/products/<%= product._id %>/edit">Edit</a>
+              <form method="post" action="/admin/products/<%= product._id %>/delete" onsubmit="return confirm('Delete this product?')">
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </table>
+      </div>
+      <% if (products.length === 0) { %><p>No products available</p><% } %>
     </section>
   </main>
 

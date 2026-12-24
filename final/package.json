@@ -6,7 +6,8 @@
     "start": "node app.js",
     "seed": "node seed.js",
     "admin-setup": "node tools/admin-setup.js",
-    "test": "node test/unit.js"
+    "test": "node test/unit.js",
+    "smoke": "node test/smoke.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
