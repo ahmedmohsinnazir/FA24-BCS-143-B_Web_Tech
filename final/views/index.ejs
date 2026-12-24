@@ -27,9 +27,30 @@
     <br>
     <br>
 
-<% if (products.length === 0) { %>
+<div id="shop">
+      <% if (total > 0) { %>
+      <form class="shop-filters" method="get" action="/#shop">
+        <input type="search" name="q" value="<%= search.q %>" placeholder="Search products" aria-label="Search products" maxlength="100">
+        <select name="category" aria-label="Category">
+          <option value="">All categories</option>
+          <% categories.forEach(name => { %>
+          <option value="<%= name %>" <%= name === search.category ? 'selected' : '' %>><%= name %></option>
+          <% }) %>
+        </select>
+        <select name="sort" aria-label="Sort by">
+          <option value="newest" <%= search.sort === 'newest' ? 'selected' : '' %>>Newest</option>
+          <option value="price_asc" <%= search.sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+          <option value="price_desc" <%= search.sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+        </select>
+        <button type="submit">SEARCH</button>
+        <a href="/#shop">Clear</a>
+      </form>
+      <p class="result-count">Showing <%= products.length %> of <%= matches %> products</p>
+      <% } %>
+    </div>
+    <% if (products.length === 0) { %>
     <section id="EQT" class="cards-wrap">
-      <p class="empty-message">No products available</p>
+      <p class="empty-message"><%= total === 0 ? 'No products available' : 'No products match your search' %></p>
     </section>
     <% } else { %>
     <section id="EQT" class="cards-wrap">
@@ -41,6 +62,11 @@
                         <button class="add-eqt<%= product.stock > 0 && product.id ? '' : ' sold-out' %>" data-id="<%= product.id %>" data-name="<%= product.name %>" data-price="<%= product.price %>" data-image="<%= product.image %>" aria-label="Add <%= product.name %> to cart">+</button>
             <p class="eqt-title"><a href="/products/<%= product._id %>" class="eqt-link"><%= product.name %></a></p>
             <p class="eqt-price">£<%= product.price.toFixed(2) %></p>
+            <% if (product.stock === 0) { %>
+            <p class="stock-label out-of-stock">Out of stock</p>
+            <% } else if (product.stock < lowStock) { %>
+            <p class="stock-label low-stock">Low stock</p>
+            <% } %>
           </div>
         </div>
         <% }) %>
@@ -48,6 +74,16 @@
       <button id="slide-prev" class="slide-btn" aria-label="Previous products">&#8249;</button>
       <button id="slide-next" class="slide-btn" aria-label="Next products">&#8250;</button>
     </section>
+    <% } %>
+
+    <% if (totalPages > 1) { %>
+    <nav class="pagination-links" aria-label="Product pages">
+      <% if (currentPage > 1) { %><a href="<%= pageUrl(currentPage - 1) %>">Previous</a><% } %>
+      <% for (let n = 1; n <= totalPages; n++) { %>
+      <a href="<%= pageUrl(n) %>" <% if (n === currentPage) { %>class="current" aria-current="page"<% } %>><%= n %></a>
+      <% } %>
+      <% if (currentPage < totalPages) { %><a href="<%= pageUrl(currentPage + 1) %>">Next</a><% } %>
+    </nav>
     <% } %>
 
     <div id="view-eqt-row">

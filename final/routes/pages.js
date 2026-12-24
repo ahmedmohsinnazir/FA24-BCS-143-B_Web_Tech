@@ -1,12 +1,40 @@
 const express = require('express');
 const Product = require('../models/Product');
 
+const { SORTS, readSearch, buildFilter, pickPage } = require('../lib/shop');
+
 const router = express.Router();
+
+const PAGE_SIZE = 7; // S = (43 mod 4) + 4
+const LOW_STOCK = 3; // L = (43 mod 6) + 2
 
 router.get('/', async (req, res, next) => {
   try {
-    const products = await Product.find().sort({ id: 1 });
-    res.render('index', { title: 'Arsenal Direct', page: 'home', products });
+    const search = readSearch(req.query);
+    const filter = buildFilter(search);
+
+    const [total, matches, categories] = await Promise.all([
+      Product.countDocuments(),
+      Product.countDocuments(filter),
+      Product.distinct('category')
+    ]);
+
+    const totalPages = Math.max(1, Math.ceil(matches / PAGE_SIZE));
+    const page = pickPage(req.query.page, totalPages);
+
+    // MongoDB does the filtering, sorting and paging
+    const products = await Product.find(filter)
+      .sort(SORTS[search.sort])
+      .skip((page - 1) * PAGE_SIZE)
+      .limit(PAGE_SIZE);
+
+    // Page links keep the current search, category and sort
+    const pageUrl = number => '/?' + new URLSearchParams({ ...search, page: number }) + '#shop';
+
+    res.render('index', {
+      title: 'Arsenal Direct', page: 'home', products, total, matches, categories,
+      search, currentPage: page, totalPages, pageUrl, lowStock: LOW_STOCK
+    });
   } catch (err) {
     next(err);
   }
@@ -31,7 +59,8 @@ router.get('/products/:id', async (req, res, next) => {
       page: 'product',
       breadcrumb: 'HOME / CLOTHING / ' + product.category.toUpperCase(),
       product,
-      others
+      others,
+      lowStock: LOW_STOCK
     });
   } catch (err) {
     next(err);

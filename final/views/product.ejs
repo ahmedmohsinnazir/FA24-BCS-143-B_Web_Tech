@@ -20,6 +20,9 @@
         <p id="pd-description"><%= product.description %>
           <span class="pd-meta">Category: <%= product.category %></span>
           <span class="pd-meta <%= product.stock > 0 ? 'in-stock' : 'out-of-stock' %>"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></span>
+          <% if (product.stock > 0 && product.stock < lowStock) { %>
+          <span class="pd-meta low-stock">Low stock</span>
+          <% } %>
         </p>
         <div id="sizing">
           <p id="size-title">SELECT SIZE</p>

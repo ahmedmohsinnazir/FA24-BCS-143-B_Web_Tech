@@ -4,7 +4,8 @@
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "seed": "node seed.js"
+    "seed": "node seed.js",
+    "test": "node test/unit.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
