@@ -2,7 +2,7 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 
 function connectDB() {
-  return mongoose.connect(process.env.MONGODB_URI);
+  return mongoose.connect(process.env.MONGO_URI);
 }
 
 module.exports = connectDB;

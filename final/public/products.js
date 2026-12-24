@@ -8,6 +8,9 @@ async function loadProducts() {
   products = await response.json();
 }
 
+// Pages now live at /products/:id, so image paths must start with /
+const src = path => (path.startsWith("/") ? path : "/" + path);
+
 const loadError = "Sorry, the products could not be loaded. " +
   "Make sure the server is running (npm start) and open http://localhost:3000";
 
@@ -17,10 +20,10 @@ function renderGrid() {
   grid.innerHTML = products.map(p => `
     <div class="col-5 col-md-3">
       <div class="EQT-card">
-        <img src="${p.image}" class="eqt-img" alt="${p.name}">
+        <img src="${src(p.image)}" class="eqt-img" alt="${p.name}">
         <button class="add-eqt" data-id="${p.id}" aria-label="Add ${p.name} to cart">+</button>
         <p class="eqt-title">
-          <a href="product.html?id=${p.id}" class="eqt-link">${p.name}</a>
+          <a href="/products/${p.id}" class="eqt-link">${p.name}</a>
         </p>
         <p class="eqt-price">${formatPrice(p.price)}</p>
       </div>
@@ -60,8 +63,7 @@ function setupSlider() {
 }
 
 function renderProductPage() {
-  const params = new URLSearchParams(window.location.search);
-  const id = params.has("id") ? Number(params.get("id")) : 1;
+  const id = Number(window.location.pathname.split("/").pop());
   const product = products.find(p => p.id === id);
 
   if (!product) {
@@ -77,7 +79,7 @@ function renderProductPage() {
   document.getElementById("pd-description").textContent = product.description;
 
   const image = document.getElementById("pd-img1");
-  image.src = product.detailImage;
+  image.src = src(product.detailImage);
   image.alt = product.name;
 
   let selectedSize = "";
@@ -111,10 +113,10 @@ function renderProductPage() {
 
   row.innerHTML = others.map(p => `
     <div class="product-product-card">
-      <img src="${p.image}" class="product-product-img" alt="${p.name}">
+      <img src="${src(p.image)}" class="product-product-img" alt="${p.name}">
       <button class="add-eqt" data-id="${p.id}" aria-label="Add ${p.name} to cart">+</button>
       <p class="product-title">
-        <a href="product.html?id=${p.id}" class="eqt-link">${p.name}</a>
+        <a href="/products/${p.id}" class="eqt-link">${p.name}</a>
       </p>
       <p class="product-price">${formatPrice(p.price)}</p>
     </div>

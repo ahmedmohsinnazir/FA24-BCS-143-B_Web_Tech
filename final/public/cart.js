@@ -136,7 +136,7 @@ function showToast(message) {
 const logo = document.getElementById("arsenal-cannon");
 if (logo) {
   logo.style.cursor = "pointer";
-  logo.addEventListener("click", () => { window.location.href = "index.html"; });
+  logo.addEventListener("click", () => { window.location.href = "/"; });
 }
 
 updateCartCount();
@@ -148,7 +148,7 @@ if (userLink && localStorage.getItem("token")) {
     if (!window.confirm("Log out?")) return;
     localStorage.removeItem("token");
     localStorage.removeItem("userName");
-    window.location.href = "index.html";
+    window.location.href = "/";
   });
 }
 

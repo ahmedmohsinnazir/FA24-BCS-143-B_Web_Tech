@@ -1,0 +1,95 @@
+<%- include('partials/header') %>
+
+  <main>
+    <section id="product-details">
+      <div id="pd-image1">
+        <img id="pd-img1" alt="">
+      </div>
+      <div id="pd-details">
+        <p id="popular-heading">POPULAR</p>
+        <p id="pd-title">Loading...</p>
+        <p id="pd-price"></p>
+        <div id="pd-rating">
+          <img alt="" class="star-rating" src="/images/star.svg">
+          <img alt="" class="star-rating" src="/images/star.svg">
+          <img alt="" class="star-rating" src="/images/star.svg">
+          <img alt="" class="star-rating" src="/images/star.svg">
+          <img alt="" class="star-rating" src="/images/star.svg">
+          <p class="reviews">0 Reviews</p>
+        </div>
+        <p id="pd-description"></p>
+        <div id="sizing">
+          <p id="size-title">SELECT SIZE</p>
+          <div id="size-chart">
+            <button class="size-button">
+              XS
+            </button>
+            <button class="size-button">
+              S
+            </button>
+            <button class="size-button">
+              M
+            </button>
+            <button class="size-button">
+              L
+            </button>
+            <button class="size-button">
+              XL
+            </button>
+            <button class="size-button">
+              2XL
+            </button>
+            <button class="size-button">
+              3XL
+            </button>
+          </div>
+          <p id="size-error"></p>
+        </div>
+        <br>
+        <div id="size-guide-row">
+          <img alt="" src="/images/ruler.svg" class="star-rating">
+          <p class="reviews">Size guide</p>
+        </div>
+        <div id="pd-final-buttons">
+          <label for="quantity">Qty</label>
+          <input type="number" id="quantity" value="1" min="1" max="10">
+          <button id="wishlist">ADD TO WISHLIST</button>
+          <button id="select-size">ADD TO CART</button>
+
+        </div>
+        <img alt="" id="ad" src="/images/zilch-ad.jpeg">
+        <div class="pd-further-info">
+          <p class="pd-info-text">PRODUCT INFO</p>
+          <img alt="" id="pd-expand" src="/images/add.svg">
+        </div>
+        <div class="pd-further-info">
+          <p class="pd-info-text">SHIPPING COSTS</p>
+          <img alt="" id="pd-expand2" src="/images/add.svg">
+        </div>
+        <div class="pd-further-info">
+          <p class="pd-info-text">RETURNS POLICY</p>
+          <img alt="" id="pd-expand3" src="/images/add.svg">
+        </div>
+
+      </div>
+    </section>
+
+    <div id="product-viewed-buttons">
+      <button id="supporters-button">SUPPORTERS ALSO <BR> VIEWED
+      </button>
+      <button id="recently-button">RECENTLY VIEWED</button>
+    </div>
+
+    <section id="supporters-also-viewed">
+      <!-- cards are created by products.js -->
+    </section>
+
+    <section id = "reviews-qs">
+      <button id = "reviews-button">REVIEWS</button>
+      <button id = "qs-button">QUESTIONS</button>
+    </section>
+    <br>
+    <p id = "review-text">Currently, there are no reviews for this product.</p>
+  </main>
+
+<%- include('partials/footer') %>

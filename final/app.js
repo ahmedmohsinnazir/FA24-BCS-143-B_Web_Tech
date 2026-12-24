@@ -5,8 +5,13 @@ const connectDB = require('./db');
 
 const app = express();
 
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+
+app.use('/', require('./routes/pages'));
 
 app.use('/api/products', require('./routes/products'));
 app.use('/api/auth', require('./routes/auth'));
