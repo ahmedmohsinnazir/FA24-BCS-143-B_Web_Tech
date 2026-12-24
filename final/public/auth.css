@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  background: #f4f4f4;
+  font-family: "Red Hat Display", sans-serif;
+}
+
+.auth-box {
+  max-width: 380px;
+  margin: 60px auto;
+  padding: 30px;
+  background: white;
+  border-top: 4px solid #db0007;
+}
+
+.auth-box img {
+  height: 60px;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.auth-box h1 {
+  font-size: 22px;
+  text-align: center;
+}
+
+.auth-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 14px;
+  border: 1px solid #999;
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 12px;
+  background: #db0007;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#message {
+  color: #db0007;
+  min-height: 20px;
+}
