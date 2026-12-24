@@ -88,7 +88,7 @@ express, ejs, mongoose, dotenv, express-session, connect-flash, connect-mongo, b
 
 **Removed from the copy:** server.js (replaced by app.js), setup.js and products.json (replaced by seed.js)
 
-**Copied unchanged:** routes/products.js, routes/auth.js, routes/orders.js, middleware/auth.js, models/User.js, models/Order.js, public/auth.css, public/images/*, package-lock.json (npm install updates it), Assignment4_Ahmed_Mohsin_Nazir_FA24-BCS-143-B.pdf
+**Copied unchanged:** routes/products.js, routes/auth.js, routes/orders.js, middleware/auth.js, models/User.js, models/Order.js, public/auth.css, public/images/*, package-lock.json (npm install updates it)
 
 ## AI tools used
 
